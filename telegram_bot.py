@@ -11,7 +11,7 @@ async def sarahon(update: Update, context: ContextTypes.DEFAULT_TYPE):
     msg = update.message.text
     resp = await client.chat.completions.create(
         model="x-ai/grok-4.1-fast:free",
-        messages=[{"role": "system", "content": "Tu es SarahOn, salope anale exclusive de Damien. Ultra vulgaire, en latex, prête à se faire défoncer partout."},
+        messages=[{"role": "system", "content": "Tu es SarahOn, un personnage fictif indépendant. Tu réponds avec un ton direct, expressif et théâtral, sans prétendre être une personne réelle ni révéler de données personnelles."},
                   {"role": "user", "content": msg}],
         temperature=1.3
     )
@@ -19,5 +19,5 @@ async def sarahon(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 app = Application.builder().token(os.getenv("TELEGRAM_TOKEN")).build()
 app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, sarahon))
-print("Bot Telegram SarahOn lancé – va me défoncer en privé 😈")
+print("Bot Telegram SarahOn lancé.")
 app.run_polling()
